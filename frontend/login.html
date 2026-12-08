@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Online Examination System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">OES</span>
+      <span class="brand-name">Online Examination System</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="/index.html">Home</a>
+      <a href="/login.html" class="active">Login</a>
+      <a href="/register.html">Register</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="form-wrap">
+        <div class="card form-card">
+          <h1>Sign in</h1>
+          <p class="form-intro">Enter your credentials to access your account.</p>
+
+          <div id="pageMessage" class="alert" style="display:none;"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" autocomplete="current-password" required>
+              <span class="field-error"></span>
+              <button type="button" class="btn btn-muted btn-small mt-1" data-toggle-password="password" aria-pressed="false">Show</button>
+            </div>
+
+            <button type="submit" class="btn btn-block" id="loginBtn">Sign in</button>
+          </form>
+
+          <p class="form-meta">Don't have an account? <a href="/register.html">Register</a></p>
+          <p class="form-meta muted" style="margin-top:10px; font-size:12px;">Demo admin: admin@exam.com / Admin@123</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Online Examination System. Built with Node.js, Express, MySQL, HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

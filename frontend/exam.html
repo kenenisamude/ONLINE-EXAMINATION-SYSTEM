@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take Exam - Online Examination System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="exam">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">OES</span>
+      <span class="brand-name">Online Examination System</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="/index.html">Home</a>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="#" data-logout class="btn btn-small btn-outline">Logout</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-heading">
+        <span class="eyebrow">Examination</span>
+        <h1 id="examTitle">Loading exam...</h1>
+        <p id="examMeta" class="muted">Please wait while we load your exam.</p>
+      </div>
+
+      <div id="pageMessage" class="alert" style="display:none;"></div>
+
+      <div class="exam-layout" id="examLayout" style="display:none;">
+        <div class="card exam-card">
+          <form id="examForm" novalidate>
+            <div id="questionsContainer"></div>
+            <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="submit" class="btn" id="submitBtn">Submit exam</button>
+              <a href="/dashboard.html" class="btn btn-muted" id="cancelLink">Cancel</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="exam-side">
+          <div class="card timer-box">
+            <div class="timer-label">Time remaining</div>
+            <div class="timer-value" id="timerDisplay">--:--</div>
+            <p class="timer-note">Your exam will be submitted automatically when time runs out.</p>
+          </div>
+          <div class="card mt-2">
+            <p style="margin:0; font-size:14px; color:#5d6c7d;"><strong id="progressText">0</strong> of <strong id="totalText">0</strong> questions answered.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="resultCard" style="display:none;">
+        <div class="result-hero">
+          <span class="eyebrow">Exam submitted</span>
+          <h2 id="resultTitle">Your result</h2>
+          <div class="result-score" id="resultScore">0%</div>
+          <p id="resultGrade" style="font-size:18px; margin-bottom:0;"></p>
+        </div>
+        <div class="result-summary">
+          <div class="mini">
+            <span class="mini-label">Score</span>
+            <div class="mini-value" id="resultMarks">0 / 0</div>
+          </div>
+          <div class="mini">
+            <span class="mini-label">Percentage</span>
+            <div class="mini-value" id="resultPercent">0%</div>
+          </div>
+          <div class="mini">
+            <span class="mini-label">Grade</span>
+            <div class="mini-value" id="resultGradeValue">-</div>
+          </div>
+        </div>
+        <div style="margin-top:28px; text-align:center; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a class="btn" href="/dashboard.html">Back to dashboard</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Online Examination System. Built with Node.js, Express, MySQL, HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

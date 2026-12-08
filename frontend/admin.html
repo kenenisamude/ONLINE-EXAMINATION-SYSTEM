@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Online Examination System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">OES</span>
+      <span class="brand-name">Online Examination System</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="/index.html">Home</a>
+      <a href="/admin.html" class="active">Admin Dashboard</a>
+      <a href="#" data-logout class="btn btn-small btn-outline">Logout</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-heading">
+        <span class="eyebrow">Administrator</span>
+        <h1 id="welcomeTitle">Admin Dashboard</h1>
+        <p id="welcomeText">Manage exams, questions, and review student performance.</p>
+      </div>
+
+      <div id="pageMessage" class="alert" style="display:none;"></div>
+
+      <div class="grid-4 mb-3">
+        <div class="card stat-card">
+          <span class="stat-label">Students</span>
+          <div class="stat-value" id="statStudents">0</div>
+          <div class="stat-note">Registered accounts</div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Exams</span>
+          <div class="stat-value" id="statExams">0</div>
+          <div class="stat-note">Available exams</div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Questions</span>
+          <div class="stat-value" id="statQuestions">0</div>
+          <div class="stat-note">In question bank</div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Results</span>
+          <div class="stat-value" id="statResults">0</div>
+          <div class="stat-note">Submissions recorded</div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="page-heading-row mb-2">
+          <div>
+            <h2 style="margin-bottom:4px;">Exams</h2>
+            <p class="muted" style="margin:0; font-size:14px;">Create, edit, or delete exams.</p>
+          </div>
+          <button class="btn btn-small" id="btnNewExam">+ New exam</button>
+        </div>
+        <div id="examsContainer" class="table-wrap">
+          <p class="muted">Loading exams...</p>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="page-heading-row mb-2">
+          <div>
+            <h2 style="margin-bottom:4px;">Questions</h2>
+            <p class="muted" style="margin:0; font-size:14px;">Manage questions for your exams.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <select id="questionExamFilter" style="padding:10px 12px; border:1px solid #cfd8e3; border-radius:6px; font-family:'Trebuchet MS','Segoe UI',sans-serif; font-size:14px; min-height:42px;">
+              <option value="">All exams</option>
+            </select>
+            <button class="btn btn-small" id="btnNewQuestion">+ New question</button>
+          </div>
+        </div>
+        <div id="questionsContainer" class="table-wrap">
+          <p class="muted">Loading questions...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="page-heading-row mb-2">
+          <div>
+            <h2 style="margin-bottom:4px;">Student results</h2>
+            <p class="muted" style="margin:0; font-size:14px;">Review and manage exam submissions.</p>
+          </div>
+        </div>
+        <div id="resultsContainer" class="table-wrap">
+          <p class="muted">Loading results...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Exam Modal -->
+  <div class="modal" id="examModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="examModalTitle">New exam</h2>
+        <button class="modal-close" id="examModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div id="examModalMessage" class="alert" style="display:none;"></div>
+      <form id="examForm" novalidate>
+        <input type="hidden" id="examId">
+        <div class="field">
+          <label for="examTitleInput">Exam title</label>
+          <input type="text" id="examTitleInput" required>
+          <span class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="examDescription">Description (optional)</label>
+          <textarea id="examDescription" rows="3"></textarea>
+          <span class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="examDuration">Duration (minutes)</label>
+          <input type="number" id="examDuration" min="1" max="300" value="30" required>
+          <span class="field-error"></span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn" id="saveExamBtn">Save exam</button>
+          <button type="button" class="btn btn-muted" id="cancelExamBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Question Modal -->
+  <div class="modal" id="questionModal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="questionModalTitle">New question</h2>
+        <button class="modal-close" id="questionModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div id="questionModalMessage" class="alert" style="display:none;"></div>
+      <form id="questionForm" novalidate>
+        <input type="hidden" id="questionId">
+        <div class="field">
+          <label for="questionExam">Exam</label>
+          <select id="questionExam" required>
+            <option value="">Select an exam</option>
+          </select>
+          <span class="field-error"></span>
+        </div>
+        <div class="field">
+          <label for="questionText">Question text</label>
+          <textarea id="questionText" rows="3" required></textarea>
+          <span class="field-error"></span>
+        </div>
+        <div class="inline-row">
+          <div class="field">
+            <label for="optionA">Option A</label>
+            <input type="text" id="optionA" required>
+            <span class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="optionB">Option B</label>
+            <input type="text" id="optionB" required>
+            <span class="field-error"></span>
+          </div>
+        </div>
+        <div class="inline-row">
+          <div class="field">
+            <label for="optionC">Option C</label>
+            <input type="text" id="optionC" required>
+            <span class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="optionD">Option D</label>
+            <input type="text" id="optionD" required>
+            <span class="field-error"></span>
+          </div>
+        </div>
+        <div class="inline-row">
+          <div class="field">
+            <label for="correctOption">Correct option</label>
+            <select id="correctOption" required>
+              <option value="">Select</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+            <span class="field-error"></span>
+          </div>
+          <div class="field">
+            <label for="questionMarks">Marks</label>
+            <input type="number" id="questionMarks" min="1" max="100" value="1" required>
+            <span class="field-error"></span>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" class="btn" id="saveQuestionBtn">Save question</button>
+          <button type="button" class="btn btn-muted" id="cancelQuestionBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Online Examination System. Built with Node.js, Express, MySQL, HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

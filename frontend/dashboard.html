@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Online Examination System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">OES</span>
+      <span class="brand-name">Online Examination System</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="/index.html">Home</a>
+      <a href="/dashboard.html" class="active">Dashboard</a>
+      <a href="#" data-logout class="btn btn-small btn-outline">Logout</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="page-heading">
+        <span class="eyebrow">Student</span>
+        <h1 id="welcomeTitle">Dashboard</h1>
+        <p id="welcomeText">Manage your examinations and review your results.</p>
+      </div>
+
+      <div id="pageMessage" class="alert" style="display:none;"></div>
+
+      <div class="grid-3 mb-3">
+        <div class="card stat-card">
+          <span class="stat-label">Available exams</span>
+          <div class="stat-value" id="statExams">0</div>
+          <div class="stat-note">Exams you can take</div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Completed</span>
+          <div class="stat-value" id="statCompleted">0</div>
+          <div class="stat-note">Exams you have submitted</div>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Average score</span>
+          <div class="stat-value" id="statAverage">-</div>
+          <div class="stat-note">Across your submissions</div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="page-heading-row mb-2">
+          <div>
+            <h2 style="margin-bottom:4px;">Available examinations</h2>
+            <p class="muted" style="margin:0; font-size:14px;">Select an exam to begin. Make sure you have enough time before starting.</p>
+          </div>
+        </div>
+        <div id="examsContainer" class="table-wrap">
+          <p class="muted">Loading exams...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="page-heading-row mb-2">
+          <div>
+            <h2 style="margin-bottom:4px;">My results</h2>
+            <p class="muted" style="margin:0; font-size:14px;">Your exam submissions and grades.</p>
+          </div>
+        </div>
+        <div id="resultsContainer" class="table-wrap">
+          <p class="muted">Loading results...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Online Examination System. Built with Node.js, Express, MySQL, HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

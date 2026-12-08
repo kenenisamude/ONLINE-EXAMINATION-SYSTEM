@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Examination System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">OES</span>
+      <span class="brand-name">Online Examination System</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="/index.html" class="active">Home</a>
+      <a href="/login.html" id="navLogin">Login</a>
+      <a href="/register.html" id="navRegister">Register</a>
+    </nav>
+  </header>
+
+  <main class="page-main" style="padding-top:0;">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Secure. Simple. Reliable.</span>
+          <h1>Online examinations, handled with care.</h1>
+          <p class="lead">A straightforward platform for students to take exams and for administrators to manage questions, exams, and results in one place.</p>
+          <div class="hero-actions" id="heroActions">
+            <a class="btn" href="/register.html">Create an account</a>
+            <a class="btn btn-outline" href="/login.html">Sign in</a>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <h3>What this system provides</h3>
+          <ul class="feature-list">
+            <li>Secure login with role-based access (admin and student)</li>
+            <li>Create and manage exams and multiple-choice questions</li>
+            <li>Timed exam taking with automatic submission</li>
+            <li>Instant scoring, grading, and result history</li>
+            <li>Works on desktop and mobile screens</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">How it works</span>
+          <h2>Built for a clear exam experience</h2>
+          <p>Students register, take available exams, and see their results. Administrators manage the content and review performance.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Register</h3>
+            <p class="muted">Create a student account with your name, email, and a secure password.</p>
+          </div>
+          <div class="card">
+            <h3>2. Take an exam</h3>
+            <p class="muted">Choose an available exam, answer the questions within the time limit, and submit.</p>
+          </div>
+          <div class="card">
+            <h3>3. See your results</h3>
+            <p class="muted">Get your score and grade immediately and review your history from your dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Online Examination System. Built with Node.js, Express, MySQL, HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
